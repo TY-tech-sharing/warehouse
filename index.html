@@ -636,30 +636,42 @@ article p { margin: 0; font-size: 14.5px; }
   })();
 
   /* ── 連接資料庫 ── */
-  renderAll();
-  var slow = setTimeout(function () { if (!ready) setMsg('暫時連不上資料,稍後可能才會顯示。'); }, 10000);
-  if (typeof claude === 'undefined' || !claude.use) {
-    failed = '此頁需要在 Claude 的頁面檢視器中開啟,才能讀取期數與收藏。';
+  /* ── 讀取 GitHub JSON ── */
+renderAll();
+
+fetch('./news.json')
+  .then(function (response) {
+    if (!response.ok) {
+      throw new Error('JSON 讀取失敗');
+    }
+    return response.json();
+  })
+  .then(function (data) {
+    // 將單一期數轉成原本 editions 使用的格式
+    editions = [{
+      date: data.edition.date,
+      issue: data.edition.issue,
+      title: data.edition.title,
+      must_read: data.must_read,
+      sections: data.sections,
+      footer: data.footer
+    }];
+
+    if (!curId || !current()) {
+      curId = editions[0].date;
+    }
+
+    ready = true;
+    failed = '';
+    setMsg('');
+    fillSelect();
     renderAll();
-    return;
-  }
-  claude.use('db').then(function (d) {
-    if (!d) { failed = '請先登入,才能讀取期數與收藏。'; clearTimeout(slow); renderAll(); return; }
-    db = d;
-    d.collection('editions').orderBy('date', 'desc').limit(120).onSnapshot(function (snap) {
-      editions = snap.docs.map(function (x) { return x.data(); }).filter(Boolean);
-      if (!curId || !current()) curId = editions.length ? editions[0].date : null;
-      ready = true; clearTimeout(slow); setMsg('');
-      fillSelect(); renderAll();
-    }, function () { failed = '讀取期數失敗,請重新整理頁面。'; renderAll(); });
-    d.collection('favorites').onSnapshot(function (snap) {
-      var m = {};
-      snap.docs.forEach(function (x) { var v = x.data(); if (v && v.id) m[v.id] = v; });
-      favs = m;
-      if (filter === 'fav') renderAll(); else { updateCounts(); updateStars(); }
-    }, function () { /* 收藏讀取失敗時,頁面其餘功能照常 */ });
-  }, function () { failed = '無法連接資料庫。'; renderAll(); });
-})();
+  })
+  .catch(function (error) {
+    failed = '新聞資料讀取失敗，請確認 news.json 是否已上傳。';
+    renderAll();
+    console.error(error);
+  });
 </script>
 
 </body></html>
