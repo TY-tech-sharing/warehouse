@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "editions": [
+    {
+      "date": "2026-12-19",
+      "issue": 1,
+      "file": "data/2026-12-19.json",
+      "count": 14,
+      "must_read": 3
+    }
+  ]
+}

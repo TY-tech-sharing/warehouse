@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "edition": {
+    "date": "2026-12-19",
+    "issue": 1,
+    "generated_at": "2026-12-19T16:00:00+08:00"
+  },
+  "items": [
+    {
+      "id": "iso21423",
+      "legacy_id": "2026-12-19-0",
+      "cat": "auto",
+      "kind": "標準",
+      "must_read": true,
+      "date": "2026-11-02",
+      "date_precision": "day",
+      "title": "ISO 21423:2026 發布:工業移動機器人的通訊與互通標準",
+      "summary": "A3 公布,規範機器人、車隊管理系統與其他設備(含 ERP、電梯、自動門)之間如何交換位置、速度、任務與可用狀態,目標是讓不同廠牌機器人彼此互通、減少路徑干擾。",
+      "analysis": {
+        "by": "claude",
+        "understand": "過去不同廠牌的機器人各說各話,要一起運作常得靠客製整合;這份標準提供共通語言,把「互通」從客製工程變成可以寫進規格的條件。",
+        "why": "日後擴充或更換 AMR 時,能否混用不同品牌,決定會不會被單一供應商綁住。採購規格可以開始詢問是否支援此標準。標準剛發布,各廠商的支援程度還需要時間觀察。"
+      },
+      "sources": [
+        {
+          "name": "A3 Automate",
+          "url": "https://www.automate.org/robotics/news/new-iso-interoperability-standard-helps-mobile-robots-from-different-vendors-work-together"
+        }
+      ],
+      "tags": [
+        "AMR",
+        "標準",
+        "互通",
+        "機器人"
+      ]
+    },
+    {
+      "id": "mit-mecalux-ai",
+      "legacy_id": "2026-12-19-1",
+      "cat": "ai",
+      "kind": "AI 調查",
+      "must_read": true,
+      "date": null,
+      "date_precision": "unknown",
+      "title": "MIT 與 Mecalux 調查:九成供應鏈組織將加碼 AI",
+      "summary": "近 2,000 位受訪者中,57% 預期 2028 年前 AI 會自主做出或執行超過四分之一的倉儲營運決策;56% 已大規模使用 agentic AI。但只有約 36–39% 的案例有量化、有記錄的成效,四成受訪者認為舊系統整合是最大障礙。",
+      "analysis": {
+        "by": "claude",
+        "understand": "AI 正從「給建議」走向「代為決定」,但成效證明跟不上:多數案例沒有量化成效,而且最大的阻礙是舊系統整合,不是模型能力。",
+        "why": "這提醒導入 AI 的瓶頸多半在資料、整合與治理。報告指出治理做得扎實的組織,較常有可記錄的成效(只是相關,不代表因果)。可用來檢視自家 AI 專案是否先訂好成效指標。受訪者多為已採用者,結果可能偏樂觀。"
+      },
+      "sources": [
+        {
+          "name": "Modern Materials Handling",
+          "url": "https://www.mmh.com/article/90_of_supply_chain_organizations_expect_to_increase_ai_investment"
+        }
+      ],
+      "tags": [
+        "AI",
+        "調查",
+        "治理",
+        "系統整合",
+        "agentic AI"
+      ]
+    },
+    {
+      "id": "mhl-agentic-orchestration",
+      "legacy_id": "2026-12-19-2",
+      "cat": "ai",
+      "kind": "Agentic AI",
+      "must_read": true,
+      "date": "2026-03-26",
+      "date_precision": "day",
+      "title": "Agentic AI 疊在 WMS 與 ERP 之上,負責調度而非取代",
+      "summary": "MH&L 的文章說明,這類平台把規劃和執行連起來,並保留決策依據,讓人能追溯為何這樣排。",
+      "analysis": {
+        "by": "claude",
+        "understand": "agentic AI 在倉儲的角色比較像「調度員」:盯著現場狀況,動態調整優先順序,而不是另一套取代 WMS 的系統。",
+        "why": "這是最容易切入的路徑,不必換掉既有系統就能試。風險在自動決策出錯的代價,所以「決策可追溯、例外交給人」是評估廠商時的關鍵問題。"
+      },
+      "sources": [
+        {
+          "name": "MH&L",
+          "url": "https://www.mhlnews.com/technology-automation/article/55366615/using-agentic-ai-to-navigate-complexity-in-warehouse-operations"
+        }
+      ],
+      "tags": [
+        "agentic AI",
+        "WMS",
+        "ERP",
+        "調度",
+        "可追溯"
+      ]
+    },
+    {
+      "id": "abi-2h2026",
+      "legacy_id": "2026-12-19-3",
+      "cat": "mkt",
+      "kind": "市場研究",
+      "must_read": false,
+      "date": "2026-12-17",
+      "date_precision": "day",
+      "title": "ABI Research 發布 2026 下半年倉儲與履約半年報",
+      "summary": "涵蓋 AutoStore、Symbotic、Rockwell Automation、Sereact、Dexory、Zebra 等廠商的新聞、併購與技術動態,並評估哪些技術已有投資報酬。",
+      "analysis": {
+        "by": "claude",
+        "understand": "報告的公開價值在於它點名的廠商名單,代表分析機構認為這些是目前值得追蹤的玩家。",
+        "why": "公開頁面只有目錄,內容我無法驗證。可當作「該追蹤哪些廠商」的清單,是否購買全文取決於你的需求。"
+      },
+      "sources": [
+        {
+          "name": "ABI Research",
+          "url": "https://www.abiresearch.com/market-research/product/7788761-warehousing-fulfillment-semiannual-update-"
+        }
+      ],
+      "tags": [
+        "市場研究",
+        "廠商",
+        "AutoStore",
+        "Symbotic",
+        "Dexory"
+      ]
+    },
+    {
+      "id": "walmart-symbotic",
+      "legacy_id": "2026-12-19-4",
+      "cat": "auto",
+      "kind": "自動化設備",
+      "must_read": false,
+      "date": "2026-11",
+      "date_precision": "month",
+      "title": "Walmart 擴大與 Symbotic 的商業合作",
+      "summary": "雙方擴大協議以支援供應鏈轉型。細節與金額請以原文為準。",
+      "analysis": {
+        "by": "claude",
+        "understand": "大型零售商持續加碼同一家自動化供應商,顯示在大規模、流程標準化的場景,深度綁定單一供應商是可行的選擇。",
+        "why": "這和 ISO 21423 的互通方向形成對照:規模夠大的可以選深度綁定,需求多變或規模較小的就需要保留彈性。這是我的判斷,細節以原文為準。"
+      },
+      "sources": [
+        {
+          "name": "Modern Materials Handling",
+          "url": "https://www.mmh.com/article/walmart_and_symbotic_expand_commercial_agreement_to_support_supply_chain_transformation"
+        }
+      ],
+      "tags": [
+        "Symbotic",
+        "零售",
+        "大型專案",
+        "供應商策略"
+      ]
+    },
+    {
+      "id": "exotec-regret",
+      "legacy_id": "2026-12-19-5",
+      "cat": "mkt",
+      "kind": "市場觀察",
+      "must_read": false,
+      "date": "2026-11",
+      "date_precision": "month",
+      "title": "Exotec 報告:四分之一的領導者後悔自動化決策",
+      "summary": "這是設備商 Exotec 發布的報告,另有 SCMR 文章主張導入前要先釐清績效由誰負責。",
+      "analysis": {
+        "by": "claude",
+        "understand": "我只確認到報告的結論,沒讀到完整的原因分析。出自設備商之手,代表性有限,但與 SCMR 的主張方向一致:問題常出在專案管理,而非設備本身。",
+        "why": "可當作立項前的檢查清單:誰為績效負責、需求波動多大、是否保留擴充彈性。"
+      },
+      "sources": [
+        {
+          "name": "Supply Chain 24/7",
+          "url": "https://www.supplychain247.com/article/warehouse-automation-regret-exotec-report"
+        },
+        {
+          "name": "SCMR",
+          "url": "https://www.scmr.com/article/before-buying-warehouse-automation-clarify-who-owns-performance/news"
+        }
+      ],
+      "tags": [
+        "導入失敗",
+        "專案管理",
+        "自動化",
+        "績效"
+      ]
+    },
+    {
+      "id": "swisslog-fastmove",
+      "legacy_id": "2026-12-19-6",
+      "cat": "auto",
+      "kind": "自動化設備",
+      "must_read": false,
+      "date": "2026-07-17",
+      "date_precision": "day",
+      "title": "Swisslog 推出 FastMove 單軌棧板輸送系統",
+      "summary": "每小時可搬運超過 600 個棧板、速度最高每秒 2 公尺,模組化軌道可隨需求加車;既有單軌系統可用軟體與控制升級,不必整套更換。可整合 Swisslog 的 SynQ 倉儲軟體。",
+      "analysis": {
+        "by": "claude",
+        "understand": "賣點是「舊系統升級」:廠商強調不必整套更換就能增容與升級,針對的是已有單軌設備的現場。",
+        "why": "對已有輸送設備的倉庫,升級路徑通常比全新建置更快、成本更低。文中提到產品預計在 2026 年底更新,以符合歐盟網路韌性法規與機械新規,若有歐洲製設備可留意。"
+      },
+      "sources": [
+        {
+          "name": "Supply Chain 24/7",
+          "url": "https://www.supplychain247.com/article/swisslog-fastmove-monorail-pallet-transport"
+        }
+      ],
+      "tags": [
+        "輸送",
+        "棧板",
+        "改造",
+        "Swisslog",
+        "單軌"
+      ]
+    },
+    {
+      "id": "gartner-sc-trends-2026",
+      "legacy_id": "2026-12-19-7",
+      "cat": "ai",
+      "kind": "Agentic AI",
+      "must_read": false,
+      "date": "2026-06-30",
+      "date_precision": "day",
+      "title": "Gartner 2026 供應鏈科技趨勢:agentic AI 與 physical AI 居前",
+      "summary": "年度報告列出八項趨勢,這兩項排在最前面。",
+      "analysis": {
+        "by": "claude",
+        "understand": "兩項趨勢的共通點是「讓軟體或機器自己行動」,反映產業注意力從報表分析轉向自主執行。",
+        "why": "可用來對照內部三年規劃是否漏掉這兩塊。它是方向預測,不是已驗證的投資報酬,不宜直接當成導入理由。"
+      },
+      "sources": [
+        {
+          "name": "Gartner 新聞稿",
+          "url": "https://www.gartner.com/en/newsroom/press-releases/2026-06-30-gartner-identifies-top-supply-chain-technology-trends-for-2026"
+        }
+      ],
+      "tags": [
+        "Gartner",
+        "agentic AI",
+        "physical AI",
+        "趨勢"
+      ]
+    },
+    {
+      "id": "accenture-sap-humanoid",
+      "legacy_id": "2026-12-19-8",
+      "cat": "ai",
+      "kind": "人形機器人 × 企業軟體",
+      "must_read": false,
+      "date": "2026-04-22",
+      "date_precision": "day",
+      "title": "Accenture、Vodafone Procure & Connect 與 SAP 試行人形機器人",
+      "summary": "在 HANNOVER MESSE 2026 宣布,將人形機器人導入倉庫作業的試點計畫。",
+      "analysis": {
+        "by": "claude",
+        "understand": "這次人形機器人是和企業軟體(SAP)一起出現,重點在「接上現有 ERP 與倉儲流程」,而不只是機器人本身。",
+        "why": "目前仍是試點,看的是整合可行性;量產規模與成本資料我沒有看到,評估時不宜高估成熟度。"
+      },
+      "sources": [
+        {
+          "name": "Robotics 24/7(列表頁,請在頁內找該則)",
+          "url": "https://www.robotics247.com/topic/category/Warehouse/P180",
+          "list_page": true
+        }
+      ],
+      "tags": [
+        "人形機器人",
+        "SAP",
+        "ERP",
+        "試點"
+      ]
+    },
+    {
+      "id": "rainbow-valor",
+      "legacy_id": "2026-12-19-9",
+      "cat": "auto",
+      "kind": "自動化設備",
+      "must_read": false,
+      "date": null,
+      "date_precision": "unknown",
+      "title": "Rainbow Dynamics 與 Valor 結盟",
+      "summary": "在 Logistica Next 2026 宣布,Rainbow 的 RackBot 料箱取放機器人將納入 Valor 的產品組合,搭配輸送、分揀設備與 Qliqflow 軟體。",
+      "analysis": {
+        "by": "claude",
+        "understand": "機器人廠商只透過整合商銷售,整合商則補上自己缺的機器人產品,供應鏈分工越來越像「機器人 + 整合 + 軟體」的套裝。",
+        "why": "料箱到人的方式能縮短人員走動,垂直儲存可提高既有空間的庫存密度,對場地受限、以料箱作業的倉庫值得評估。"
+      },
+      "sources": [
+        {
+          "name": "Modern Materials Handling",
+          "url": "https://www.mmh.com/article/rainbow_dynamics_valor_material_handling_partner_on_warehouse_automation"
+        }
+      ],
+      "tags": [
+        "料箱到人",
+        "機器人",
+        "整合商",
+        "高密度儲存"
+      ]
+    },
+    {
+      "id": "agility-digit5",
+      "legacy_id": "2026-12-19-10",
+      "cat": "auto",
+      "kind": "人形機器人",
+      "must_read": false,
+      "date": null,
+      "date_precision": "unknown",
+      "title": "Agility Robotics 發表 Digit 5",
+      "summary": "可搬 50 磅、9 分鐘充飽電,不需要像傳統工業機器人那樣加裝實體圍欄,就能在人員附近作業。",
+      "analysis": {
+        "by": "claude",
+        "understand": "這一代的賣點是「人機同場不必圍欄」與快充,瞄準現有人員動線的倉庫,不想大幅改建現場。",
+        "why": "人形機器人的價值取決於能否在不改建的情況下上線。但這是產品發表,我沒有看到實際客戶的成效資料。"
+      },
+      "sources": [
+        {
+          "name": "Supply Chain 24/7",
+          "url": "https://www.supplychain247.com/article/agility-robotics-digit-5-humanoid-warehouse-work/iot"
+        }
+      ],
+      "tags": [
+        "人形機器人",
+        "Agility",
+        "人機協作",
+        "安全"
+      ]
+    },
+    {
+      "id": "tcs-agentic-wes",
+      "legacy_id": "2026-12-19-11",
+      "cat": "ai",
+      "kind": "Agentic AI",
+      "must_read": false,
+      "date": null,
+      "date_precision": "unknown",
+      "title": "Agentic WES:把執行系統升級為多代理人即時決策",
+      "summary": "TCS 的白皮書主張,倉儲執行系統將從固定規則,走向多代理人自主協調;人員角色轉為監督、策略與例外處理。",
+      "analysis": {
+        "by": "claude",
+        "understand": "白皮書描繪的是多個代理人各管一塊(例如庫存、人力、設備)並彼此協調,人只處理例外。",
+        "why": "可當作思考框架:自家哪些環節適合先交給代理人。但這是供應商文件,偏向願景,需要實際案例佐證。"
+      },
+      "sources": [
+        {
+          "name": "TCS",
+          "url": "https://www.tcs.com/what-we-do/industries/retail/white-paper/agentic-ai-led-retail-warehouse-execution-system"
+        }
+      ],
+      "tags": [
+        "agentic AI",
+        "WES",
+        "多代理人",
+        "例外處理"
+      ]
+    },
+    {
+      "id": "udn-amr-raas",
+      "legacy_id": "2026-12-19-12",
+      "cat": "mkt",
+      "kind": "台灣",
+      "must_read": false,
+      "date": null,
+      "date_precision": "unknown",
+      "title": "AMR 在倉儲逐步超越 AGV,RaaS 降低導入門檻",
+      "summary": "報導指出 AMR 不需固定軌跡、部署彈性高,並結合 AI 視覺與邊緣運算做群體調度;租賃模式讓中小型業者也能導入。",
+      "analysis": {
+        "by": "claude",
+        "understand": "台灣市場的訊息是 AMR 因為免軌道、可租賃,更容易起步,AGV 的角色逐漸被取代。",
+        "why": "租賃降低初期投資,但長期租金與系統串接成本要另外算清楚,才能比較真正的總持有成本。"
+      },
+      "sources": [
+        {
+          "name": "聯合新聞網",
+          "url": "https://udn.com/news/story/7240/9023257"
+        }
+      ],
+      "tags": [
+        "AMR",
+        "AGV",
+        "RaaS",
+        "台灣",
+        "總持有成本"
+      ]
+    },
+    {
+      "id": "unionlogistics-fca",
+      "legacy_id": "2026-12-19-13",
+      "cat": "mkt",
+      "kind": "台灣",
+      "must_read": false,
+      "date": null,
+      "date_precision": "unknown",
+      "title": "永聯以模組化倉庫模式獲 FCA 創新商務獎技術創新類金獎",
+      "summary": "把倉庫拆成模組,客戶依使用量租用。",
+      "analysis": {
+        "by": "claude",
+        "understand": "把倉庫能力做成可按量租用的模組,是服務模式上的創新,讓客戶不必一次承擔整座倉庫的容量。",
+        "why": "對需求波動大的客戶很實用,也可以啟發自家倉儲服務設計更有彈性的方案。我只看到獎項標題,細節未確認。"
+      },
+      "sources": [
+        {
+          "name": "數位時代(分類頁,請在頁內找該則)",
+          "url": "https://fc.bnext.com.tw/tag/%E7%89%A9%E6%B5%81%E8%88%87%E5%80%89%E5%84%B2",
+          "list_page": true
+        }
+      ],
+      "tags": [
+        "模組化",
+        "台灣",
+        "服務模式",
+        "租用"
+      ]
+    }
+  ]
+}

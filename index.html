@@ -802,6 +802,15 @@ article p { margin: 0; font-size: 14.5px; }
       return;
     }
 
+    if (ed.items === null && filter !== 'fav') {
+      box.appendChild(emptyBlock(
+        ed.loadError ? '這一期讀取失敗' : '正在載入這一期…',
+        ed.loadError ? '請重新整理頁面,或選擇其他期數。' : ''
+      ));
+      renderRadar([]);
+      return;
+    }
+
     var items = ed.items || [];
     renderRadar(items);
 
@@ -871,11 +880,6 @@ article p { margin: 0; font-size: 14.5px; }
       sel.appendChild(o);
     });
   }
-
-  $('ed').addEventListener('change', function () {
-    curId = this.value;
-    renderAll();
-  });
 
   document.querySelectorAll('.filters button').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -1180,122 +1184,137 @@ article p { margin: 0; font-size: 14.5px; }
     });
   })();
 
-  /* ── JSON 資料轉換 ── */
-  function convertItem(item, index, important, editionDate) {
-    var category = item.category || '';
-    var title = item.title || '';
-    var text = category + ' ' + title;
+  /* ── 讀取資料:data/index.json 列出所有期數,每期一個檔案 ── */
+  var DATA_DIR = './data/';
+  var CATS = { auto: 1, ai: 1, mkt: 1 };
 
-    var cat = 'mkt';
+  function fetchJson(path) {
+    return fetch(path + '?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + path);
+        return r.json();
+      });
+  }
 
-    if (/AMR|AGV|機器人|自動化|設備|ISO 21423/i.test(text)) {
-      cat = 'auto';
-    } else if (/AI|Agentic|調查|科技/i.test(text)) {
-      cat = 'ai';
-    }
+  function ageOf(date, base) {
+    if (!date) return null;
+    var d = new Date((/^\d{4}-\d{2}$/.test(date) ? date + '-15' : date) + 'T12:00:00+08:00');
+    var b = new Date(base + 'T12:00:00+08:00');
+    if (isNaN(d.getTime()) || isNaN(b.getTime())) return null;
+    return Math.max(0, Math.floor((b - d) / 86400000));
+  }
 
-    var date = item.date || null;
-    var age = null;
+  function labelOf(item) {
+    if (item.date_label) return item.date_label;
+    if (!item.date || item.date_precision === 'unknown') return '日期未標示';
+    return item.date_precision === 'month' ? '約 ' + item.date : item.date;
+  }
 
-    if (date) {
-      var d;
-
-      if (/^\d{4}-\d{2}$/.test(date)) {
-        d = new Date(date + '-15T12:00:00+08:00');
-      } else {
-        d = new Date(date + 'T12:00:00+08:00');
-      }
-
-      var base = new Date(editionDate + 'T12:00:00+08:00');
-
-      if (!isNaN(d.getTime()) && !isNaN(base.getTime())) {
-        age = Math.max(0, Math.floor((base - d) / 86400000));
-      }
-    }
-
+  function convertItem(item, editionDate) {
+    var an = item.analysis || {};
+    var cat = CATS[item.cat] ? item.cat : 'mkt';
+    if (!CATS[item.cat]) console.warn('未知的 cat,已當作 mkt:', item.id, item.cat);
     return {
-      id: editionDate + '-' + index,
+      id: String(item.id),
+      legacyId: item.legacy_id || null,
       cat: cat,
-      kind: category,
-      imp: important ? 2 : 1,
-      date: date,
-      dateLabel: item.date_label || (date || '日期未標示'),
-      ageDays: age,
-      title: title,
+      kind: item.kind || '',
+      imp: item.must_read ? 2 : 1,
+      date: item.date || null,
+      dateLabel: labelOf(item),
+      ageDays: ageOf(item.date, editionDate),
+      title: item.title || '',
       summary: item.summary || '',
-      understand: item.my_understanding || '',
-      why: item.why_it_matters || '',
+      understand: an.understand || '',
+      why: an.why || '',
       sources: (item.sources || []).map(function (s) {
-        return {
-          label: s.name || s.label || '',
-          url: s.url || ''
-        };
+        return { label: s.name || s.label || '', url: s.url || '' };
       }),
-      tags: category ? [category] : [],
+      tags: (item.tags || []).filter(function (t) { return typeof t === 'string'; }),
       edition: editionDate
     };
   }
 
-  /* ── 讀取 GitHub JSON ── */
+  /* 舊版收藏用「期數日期-順序」當 id;有對應的新 id 就轉過去,收藏不會消失 */
+  function migrateFavs(items) {
+    var changed = false;
+    items.forEach(function (it) {
+      if (!it.legacyId || !favs[it.legacyId] || favs[it.id]) return;
+      favs[it.id] = {
+        id: it.id, cat: it.cat, kind: it.kind, title: it.title,
+        dateLabel: it.dateLabel, summary: it.summary,
+        understand: it.understand, why: it.why,
+        sources: it.sources, tags: it.tags, edition: it.edition,
+        savedAt: favs[it.legacyId].savedAt || new Date().toISOString()
+      };
+      delete favs[it.legacyId];
+      changed = true;
+    });
+    if (changed) {
+      try { localStorage.setItem('warehouse-favs', JSON.stringify(favs)); } catch (e) {}
+    }
+  }
+
+  function loadEdition(date) {
+    var ed = editions.filter(function (e) { return e.date === date; })[0];
+    if (!ed) return Promise.reject(new Error('找不到期數 ' + date));
+    if (ed.items) return Promise.resolve(ed);
+    return fetchJson(ed.file).then(function (data) {
+      if (!data.edition || data.edition.date !== ed.date) {
+        throw new Error(ed.file + ' 的 edition.date 與 index.json 不一致');
+      }
+      ed.items = (data.items || []).map(function (it) {
+        return convertItem(it, ed.date);
+      });
+      ed.loadError = false;
+      migrateFavs(ed.items);
+      return ed;
+    });
+  }
+
+  $('ed').addEventListener('change', function () {
+    var d = this.value;
+    curId = d;
+    renderAll();
+    loadEdition(d).then(function () {
+      if (curId === d) { setMsg(''); renderAll(); }
+    }).catch(function (error) {
+      console.error(error);
+      var ed = current();
+      if (ed) ed.loadError = true;
+      if (curId === d) renderAll();
+    });
+  });
+
   renderAll();
 
-  fetch('./news.json?v=' + Date.now(), {
-    cache: 'no-store'
-  })
-  .then(function (response) {
-    if (!response.ok) {
-      throw new Error('JSON 讀取失敗：HTTP ' + response.status);
-    }
-
-    return response.json();
-  })
-  .then(function (data) {
-    if (!data.edition || !data.edition.date) {
-      throw new Error('news.json 缺少 edition.date');
-    }
-
-    var editionDate = data.edition.date;
-    var allItems = [];
-    var index = 0;
-
-    // 必看新聞
-    (data.must_read || []).forEach(function (item) {
-      allItems.push(
-        convertItem(item, index++, true, editionDate)
-      );
-    });
-
-    // 一般新聞
-    (data.sections || []).forEach(function (section) {
-      (section.items || []).forEach(function (item) {
-        allItems.push(
-          convertItem(item, index++, false, editionDate)
-        );
+  fetchJson(DATA_DIR + 'index.json')
+    .then(function (idx) {
+      var list = (idx.editions || []).filter(function (e) {
+        return e && /^\d{4}-\d{2}-\d{2}$/.test(e.date) &&
+               /^data\/[A-Za-z0-9_.-]+\.json$/.test(e.file || '');
       });
+      if (!list.length) throw new Error('data/index.json 沒有任何可用的期數');
+      list.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+      editions = list.map(function (e) {
+        return { date: e.date, no: e.issue || 0, file: e.file, items: null, loadError: false };
+      });
+      curId = editions[0].date;
+      ready = true;
+      failed = null;
+      fillSelect();
+      renderAll();
+      return loadEdition(curId);
+    })
+    .then(function () {
+      setMsg('');
+      renderAll();
+    })
+    .catch(function (error) {
+      failed = '新聞資料讀取失敗,請確認 data/index.json 與當期檔案是否已上傳,以及 JSON 格式是否正確。';
+      renderAll();
+      console.error(error);
     });
-
-    // 轉成原本網站使用的 editions 格式
-    editions = [{
-      date: editionDate,
-      no: data.edition.issue || 1,
-      items: allItems
-    }];
-
-    curId = editionDate;
-
-    ready = true;
-    failed = null;
-
-    setMsg('');
-    fillSelect();
-    renderAll();
-  })
-  .catch(function (error) {
-    failed = '新聞資料讀取失敗，請確認 news.json 是否已上傳，以及 JSON 格式是否正確。';
-
-    renderAll();
-    console.error(error);
-  });
 
 })();
 </script>
