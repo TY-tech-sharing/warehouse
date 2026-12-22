@@ -360,7 +360,7 @@
       "date": null,
       "date_precision": "unknown",
       "title": "AMR 在倉儲逐步超越 AGV,RaaS 降低導入門檻",
-      "summary": "報導指出 AMR 不需固定軌跡、部署彈性高,並結合 AI 視覺與邊緣運算做群體調度;租賃模式讓中小型業者也能導入。",
+      "summary": "報導指出 AMR 不需固定軌跡、部署彈性高,並結合 AI 視覺與邊緣運算做群體調度;租賃模式讓中小型業者也能導入。(提醒:文章引用 2024 年的市場數據並預測 2025–2030 年,應為 2025 年的舊文章,並非近期新聞。)",
       "analysis": {
         "by": "claude",
         "understand": "台灣市場的訊息是 AMR 因為免軌道、可租賃,更容易起步,AGV 的角色逐漸被取代。",
@@ -369,7 +369,8 @@
       "sources": [
         {
           "name": "聯合新聞網",
-          "url": "https://udn.com/news/story/7240/9023257"
+          "url": "https://udn.com/news/story/7240/9023257",
+          "link_unverifiable": true
         }
       ],
       "tags": [
@@ -378,7 +379,8 @@
         "RaaS",
         "台灣",
         "總持有成本"
-      ]
+      ],
+      "date_label": "約 2025 年(日期未標示)"
     },
     {
       "id": "unionlogistics-fca",

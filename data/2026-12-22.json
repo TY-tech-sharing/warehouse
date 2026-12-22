@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "edition": {
+    "date": "2026-12-22",
+    "issue": 3,
+    "generated_at": "2026-12-22T21:40:00+08:00"
+  },
+  "items": [
+    {
+      "id": "arm-anthropic-mhs",
+      "cat": "ai",
+      "kind": "Agentic AI",
+      "must_read": true,
+      "date": "2026-12-16",
+      "date_precision": "day",
+      "title": "Arm 加入 Anthropic 的 Model Hardware Standard,讓 AI 代理人以統一介面操作機器人與工業設備",
+      "summary": "Arm 與 Anthropic 12/16 宣布,將 Model Hardware Standard(MHS)從科學研究(HHMI Janelia 研究園區)延伸到機器人與工業自動化。MHS 讓 AI 代理人用共通介面發現設備並要求動作,不必為每台設備做客製整合。Arm 貢獻 Device Connect,提供三件事:描述設備能力的共通方式、在網路上發現與協調設備的機制,以及讓設備擁有者指定代理人可要求哪些動作的安全控管。設備擁有者決定哪些代理人可以連線、能要求什麼動作,設備本身仍執行自己的安全限制。合作夥伴進度不一:AWS 正在為 Strands Agents 加入 MHS 支援(進行中);Infineon 在晶片上推動整合(進行中);NXP 評估中;Oracle 加入研究預覽;Universal Robots 已展示由 AI 代理人撰寫機器人程式,計畫在 PolyScope X 提供選項(未來)。標準的開源版本尚無日期,Arm 表示 2027 上半年會再公布更多。官方頁面沒有列出任何倉儲部署案例。",
+      "analysis": {
+        "by": "claude",
+        "understand": "這是在補「代理人與實體設備之間」缺少的那一層:代理人用同一套介面找到設備、提出動作要求,由設備擁有者決定誰能做什麼,設備自己再做最後的安全把關。權限放在擁有者與設備端,而不是代理人自己。",
+        "why": "這和本站前面幾則剛好接得上:Gartner 建議要求開放的多代理人調度,MIT 與 Mecalux 調查則顯示許多組織已授權代理人調整庫存。MHS 是其中一種把「授權」落實到設備層的做法。但目前是公告與研究預覽,沒有倉儲客戶案例,夥伴的多數項目還是計畫或評估。利益揭露:本站的分析由 Claude 撰寫,而 Claude 的開發商 Anthropic 是這項標準的發起者,這則的評價請自行對照原始公告。"
+      },
+      "sources": [
+        {
+          "name": "Arm Newsroom",
+          "url": "https://newsroom.arm.com/blog/arm-anthropic-model-hardware-standard"
+        },
+        {
+          "name": "Robotics 24/7",
+          "url": "https://www.robotics247.com/article/arm-anthropic-partner-to-connect-ai-agents-with-robots-and-industrial-equipment"
+        }
+      ],
+      "tags": [
+        "agentic AI",
+        "MHS",
+        "Arm",
+        "Anthropic",
+        "設備互通",
+        "授權",
+        "physical AI"
+      ]
+    },
+    {
+      "id": "autostore-400-north-america",
+      "cat": "auto",
+      "kind": "自動化設備",
+      "must_read": false,
+      "date": "2026-12-16",
+      "date_precision": "day",
+      "title": "AutoStore 在北美累計賣出 400 個站點,18 個月內增加 100 個",
+      "summary": "Robotics & Automation News 12/16 報導:AutoStore 表示北美已售出 400 個站點的系統,2025 年 5 月時為 300 個,即不到 18 個月增加 100 個。客戶之一是 Stellantis,由 Swisslog(KUKA 集團旗下)負責其 Mopar 零件營運的整合專案。AutoStore 全球客戶超過 1,300 家、涵蓋 68 個國家,系統約 2,000 套。報導特別指出:400 是已售出的系統數,不是確認已運轉的設施數,公告也沒有說明其中多少已在運作。",
+      "analysis": {
+        "by": "claude",
+        "understand": "方塊式高密度 ASRS 在北美持續擴張,而且是靠 Swisslog 這類整合商通路在推。Stellantis 的案例是汽車售後零件,品項多、單件小,正是這類系統的典型用途。",
+        "why": "可當作評估同類系統的市場成熟度參考:客戶與系統數都夠大,整合商供應也穩定。但「已售出」不等於「已運轉」,看到這類里程碑數字時,要分清楚是簽約數還是上線數。"
+      },
+      "sources": [
+        {
+          "name": "Robotics & Automation News",
+          "url": "https://roboticsandautomationnews.com/2026/12/16/autostore-reaches-400-site-milestone-in-north-america/108818/"
+        }
+      ],
+      "tags": [
+        "AutoStore",
+        "ASRS",
+        "Swisslog",
+        "Stellantis",
+        "零件倉儲",
+        "北美"
+      ]
+    },
+    {
+      "id": "physical-ai-warehouse-report-2026",
+      "cat": "mkt",
+      "kind": "市場報告",
+      "must_read": false,
+      "date": "2026-12-21",
+      "date_precision": "day",
+      "title": "Physical AI 倉儲物流報告:包裹上線、卸貨與堆疊機器人進入規模化部署",
+      "summary": "ResearchAndMarkets 12/21 透過 GlobeNewswire 發布的報告簡介,涵蓋 23 家機器人公司,包括 Geek+、Hai Robotics、Boston Dynamics 等。簡介的論點:包裹上線(induction)、卸貨與堆疊機器人已進入規模化部署;固定工位作業帶動新的倉儲自動化需求。簡介舉的分工範例是:標準品交給第一層機器人,彈性或異形品交給第二層的具身機器人,例外情況交給人工工作站,並由統一的調度系統負責。人形與輪式通用機器人(AGIBOT、Leju、Galbot、Galaxea AI、Agility、Figure 等)被描述為正以特定倉儲任務累積商用證據。這是付費報告的銷售簡介,我只讀到簡介,沒有讀到完整報告。",
+      "analysis": {
+        "by": "claude",
+        "understand": "簡介中最有參考價值的是三層分工:標準品、彈性品、例外由人處理,再用統一調度串起來。人被放在「處理例外」的位置,而不是被完全取代。",
+        "why": "可以拿來檢視自家流程:哪些品項屬於標準品、例外比例有多高,決定自動化該先做哪一層。但這是銷售簡介,結論的證據在付費內容裡,「進入規模化部署」的說法無法驗證,引用前請保守。"
+      },
+      "sources": [
+        {
+          "name": "GlobeNewswire(ResearchAndMarkets 新聞稿)",
+          "url": "https://www.globenewswire.com/news-release/2026/12/21/3425599/28124/en/physical-ai-in-warehousing-and-logistics-report-2026-parcel-induction-truck-unloading-and-stacking-robots-move-to-scaled-deployment-profiling-geek-hai-robotics-boston-dynamics-20-o.html"
+        }
+      ],
+      "tags": [
+        "physical AI",
+        "人形機器人",
+        "卸貨",
+        "堆疊",
+        "例外處理",
+        "市場報告"
+      ]
+    }
+  ]
+}

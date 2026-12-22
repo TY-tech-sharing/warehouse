@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "edition": {
+    "date": "2026-12-20",
+    "issue": 2,
+    "generated_at": "2026-12-20T18:30:00+08:00"
+  },
+  "items": [
+    {
+      "id": "gartner-geopolitical-robots",
+      "cat": "mkt",
+      "kind": "市場研究",
+      "must_read": true,
+      "date": "2026-12-15",
+      "date_precision": "day",
+      "title": "Gartner:地緣政治風險威脅倉儲機器人的長期投資",
+      "summary": "Gartner 12/15 新聞稿:調查 348 位資深供應鏈主管(2026 年 8–9 月,涵蓋北美、歐洲、亞太,皆已不同程度部署 physical AI)。受訪者平均計畫在未來 24 個月把 physical AI(含倉儲機器人)投資增加近 30%;最大的財務顧慮是初期成本(34%)與投資報酬不確定(27%)。Gartner 預測,到 2030 年至少 40% 的大型倉儲機器人投資決策,會以地緣與法規風險為決定因素。建議包括:盤點供應商集中度與零組件產地;把互通性當成議價條件,要求與 WMS、WES 之間有開放的多代理人調度,不依賴單一廠牌的車隊管理系統;簽約前先談好退場條件,例如原始碼託管、五年備品供應、資料可攜與 RaaS 轉換條款。",
+      "analysis": {
+        "by": "claude",
+        "understand": "重點從「機器人現在能做什麼」轉到「這批機器人五年後還能不能用、換不換得掉」。新聞稿的說法是,政府若加強審查機器人或零組件的產地,已上線的設備可能無法擴編、升級或換零件,變成擱置資產。",
+        "why": "四項建議可以直接改成採購問卷與合約檢查項目。它也和 12/19 期的 ISO 21423 呼應:互通性不只是技術問題,也是降低供應商風險的手段。新聞稿沒有點名是哪些國家或法規,完整報告只對客戶開放,細節我無法驗證。"
+      },
+      "sources": [
+        {
+          "name": "Gartner 新聞稿",
+          "url": "https://www.gartner.com/en/newsroom/press-releases/2026-12-15-gartner-says-rising-geopolitical-risks-threaten-long-term-warehouse-robotics-investments"
+        },
+        {
+          "name": "Robotics Tomorrow(轉載)",
+          "url": "https://www.roboticstomorrow.com/news/2026/12/15/gartner-says-rising-geopolitical-risks-threaten-long-term-warehouse-robotics-investments-/27523"
+        }
+      ],
+      "tags": [
+        "Gartner",
+        "地緣風險",
+        "供應商風險",
+        "採購",
+        "互通性",
+        "physical AI"
+      ]
+    },
+    {
+      "id": "mit-mecalux-agent-authority",
+      "cat": "ai",
+      "kind": "Agentic AI",
+      "must_read": true,
+      "date": "2026-12-08",
+      "date_precision": "day",
+      "title": "AI 代理人已能在無人核准下調整庫存:MIT 與 Mecalux 調查細節",
+      "summary": "FreightWaves 12/8 報導 MIT 智慧物流系統實驗室與 Mecalux 對 21 國 1,967 位資深主管的調查(8/14–10/1)。在 agentic 應用中,51% 讓代理人不經人工核准就補貨或調整庫存位置;22% 讓代理人對客戶做出承諾,12% 讓代理人做財務決定。只有 3% 要求每個決定都由人核准;50% 採「人在迴路上」監看,24% 逐筆審查輸出,9% 沒有例行審查。有落實 AI 治理框架的組織,46% 回報有記錄的顯著改善,沒有的只有 23%;40% 的公司在過去 24 個月放棄過至少一個生成式或 agentic AI 專案。",
+      "analysis": {
+        "by": "claude",
+        "understand": "這和 12/19 期那份調查是同一份,這篇多了「代理人實際被授權做什麼」:庫存調整已經可以不經人核准,但涉及客戶承諾與財務的放行比例低很多,可以看出現場是從風險較低的決策開始放權。",
+        "why": "可以當作設定自家授權層級的參考:先放行可回復的決策,再逐步擴大。數據都是主管自行回報,研究者也提到採用率可能偏高;治理與成效只是相關,不能證明因果。"
+      },
+      "sources": [
+        {
+          "name": "FreightWaves",
+          "url": "https://www.freightwaves.com/news/mit-mecalux-ai-agents-warehouse-inventory"
+        }
+      ],
+      "tags": [
+        "agentic AI",
+        "MIT",
+        "Mecalux",
+        "治理",
+        "庫存",
+        "人在迴路"
+      ]
+    },
+    {
+      "id": "coolshop-skycube",
+      "cat": "auto",
+      "kind": "自動化設備",
+      "must_read": true,
+      "date": "2026-12-19",
+      "date_precision": "day",
+      "title": "丹麥 Coolshop 導入 Geekplus SkyCube 棧板到人系統,據稱是歐洲首例",
+      "summary": "Robotics & Automation News 12/19 報導:Coolshop 與 Geekplus、北歐整合商 STL 合作,採用 SkyCube 棧板到人系統,結合高密度棧板儲存與揀貨。規模為 3,500 個棧板儲位、5 台升降機、14 台 X1200 四向穿梭車、約 100 台 P800 移動機器人。報導稱這是 SkyCube 在歐洲的第一個專案,未提供安裝時程。Geekplus 宣稱最多節省 80% 空間、揀貨效率最高提升 300%,這是供應商說法,不是實測結果。",
+      "analysis": {
+        "by": "claude",
+        "understand": "把高密度棧板儲存與棧板到人揀貨放進同一套系統,用四向穿梭車加機器人完成。Coolshop 的需求是在有限空間處理體積大的商品,並能應付季節性高峰與品項變化。",
+        "why": "對空間受限、品項多變的倉庫,這是 AS/RS 之外的另一種架構參考。80% 與 300% 是廠商宣稱,評估時需要實際客戶的數據;又是歐洲首例,成熟度還要觀察。"
+      },
+      "sources": [
+        {
+          "name": "Robotics & Automation News",
+          "url": "https://roboticsandautomationnews.com/2026/12/19/coolshop-to-introduce-pallet-automation-system-with-geekplus-and-stl/109018/"
+        }
+      ],
+      "tags": [
+        "棧板到人",
+        "Geekplus",
+        "四向穿梭車",
+        "高密度儲存",
+        "AMR"
+      ]
+    },
+    {
+      "id": "numove-innopick-beverage",
+      "cat": "auto",
+      "kind": "自動化設備",
+      "must_read": false,
+      "date": "2026-12-18",
+      "date_precision": "day",
+      "title": "NūMove 為美國中西部飲料經銷商建置 ASRS 與分層混板碼垛",
+      "summary": "12/18 報導:NūMove Robotics & Vision 替一家未具名的區域瓶裝與經銷商導入 InnoPick 自動倉儲系統(ASRS),負責快速週轉品項,連接三個分層碼垛站,自動堆出混合品項棧板。約 90% 的庫存量放在 ASRS,慢速品項(約 10%)另外儲存,由人員在補貨站加入。業者每週出貨超過 37.5 萬箱,這是總出貨量,不是新設備帶來的增量。NūMove 表示可在不增加每班揀貨人員的情況下處理更高尖峰量,但沒有公布導入前後的數據。",
+      "analysis": {
+        "by": "claude",
+        "understand": "典型的「快品自動化、慢品留給人」分工:把九成體積交給 ASRS,長尾品項用人工補,避免為了少數品項讓系統變得過於複雜。",
+        "why": "值得借鏡的是分層策略:先算出哪些品項貢獻大部分出貨量,再決定自動化範圍。目前只有廠商說法,沒有前後對照數字。"
+      },
+      "sources": [
+        {
+          "name": "Robotics & Automation News",
+          "url": "https://roboticsandautomationnews.com/2026/12/18/numove-automates-storage-and-palletizing-for-beverage-distributor-shipping-375000-cases-a-week/108908/"
+        }
+      ],
+      "tags": [
+        "ASRS",
+        "碼垛",
+        "混板",
+        "長尾品項",
+        "飲料"
+      ]
+    },
+    {
+      "id": "the-iconic-sydney-automation",
+      "cat": "auto",
+      "kind": "自動化設備",
+      "must_read": false,
+      "date": "2026-12-15",
+      "date_precision": "day",
+      "title": "The Iconic 投入約 A$900 萬升級雪梨履約中心,目標自動化揀貨占比由 40% 提高到 80%",
+      "summary": "12/15 報導:母公司 Global Fashion Group 於 12/14 宣布,將在 2027 年投資約 A$900 萬,於雪梨履約中心結合料箱到人機器人與既有 ASRS,服務 170 個品牌的市集履約。目標是把自動化揀貨占比從約 40% 提高到 80%,這是目標,不是已達成成果。資金來自營運現金流,文中沒有點名設備廠商。",
+      "analysis": {
+        "by": "claude",
+        "understand": "電商持續把「自動化揀貨占比」當成明確的量化目標,而且是在既有設備上加機器人,不是整座重建。",
+        "why": "可以對照內部設定自動化目標的方式:用占比衡量,比只算設備數量更容易檢討成效。目前沒有廠商與成效資料。"
+      },
+      "sources": [
+        {
+          "name": "Robotics & Automation News",
+          "url": "https://roboticsandautomationnews.com/2026/12/15/the-iconic-to-invest-a9-million-in-sydney-warehouse-automation/108742/"
+        }
+      ],
+      "tags": [
+        "電商",
+        "履約",
+        "料箱到人",
+        "自動化目標",
+        "澳洲"
+      ]
+    },
+    {
+      "id": "infotechlead-2027-roundup",
+      "cat": "mkt",
+      "kind": "市場彙整",
+      "must_read": false,
+      "date": "2026-12-10",
+      "date_precision": "day",
+      "date_label": "約 2026-12-10(頁面日期格式不明確)",
+      "title": "2027 倉儲自動化投資彙整:Walmart 與 Symbotic、DHL、GXO",
+      "summary": "InfotechLead 的彙整文章。文中引用 SEC 文件的部分:Walmart 擴大與 Symbotic 的合作,預計自動化 25 座美國區域配送中心,另承諾約 60 億美元的後續採購與開發資金,其中含 1.25 億美元研發。文章也指出 Walmart 占 Symbotic 2026 會計年度營收的 87%,這項沒有附出處。DHL Supply Chain 日本相模原中心的客戶案例(與 Rapyuta Robotics 合作):揀貨由每人每小時 46 行提高到 115 行,包裝由 50 行提高到 100 行。文中多數其他數字沒有出處。",
+      "analysis": {
+        "by": "claude",
+        "understand": "這篇替 12/19 期的「Walmart 擴大與 Symbotic 的合作」補上數字:25 座配送中心、約 60 億美元,以及供應商營收高度集中在單一客戶。",
+        "why": "供應商的營收集中度本身就是評估供應商風險的指標。但這是彙整文,大量數字沒有出處,我也沒有查到 SEC 原文,引用前請回到原始文件核對。"
+      },
+      "sources": [
+        {
+          "name": "InfotechLead",
+          "url": "https://infotechlead.com/artificial-intelligence/warehouse-automation-investments-2027-amazon-walmart-dhl-robotics-100167"
+        }
+      ],
+      "tags": [
+        "Walmart",
+        "Symbotic",
+        "DHL",
+        "GXO",
+        "供應商集中度",
+        "投資"
+      ]
+    },
+    {
+      "id": "coretronic-chemical-warehouse",
+      "cat": "mkt",
+      "kind": "台灣",
+      "must_read": false,
+      "date": "2026-07-30",
+      "date_precision": "day",
+      "title": "中光電智能機器人切入晶圓、封裝廠化學品自動倉儲",
+      "summary": "聯合報 7/30 報導:中光電旗下智能機器人以 AMR、智能堆高機與戶外智能載具,切入晶圓廠與先進封裝廠的化學品倉儲、倉到產線配送與線間搬運,室內機型可載數百公斤到 4–5 噸。公司表示已與多家國內大型晶圓與封裝廠合作,並取得半導體廠區所需的認證,今年上半年智慧物流需求約年增 30%。但受管制的危險化學品倉儲尚未導入:公司正與工研院等單位開發防爆 AMR,等待國內防爆設備法規與認證標準確立,目前這類倉庫仍以人工為主。",
+      "analysis": {
+        "by": "claude",
+        "understand": "半導體現場的自動化已經進到一般化學品搬運,但受管制的危險化學品倉儲還卡在防爆標準與認證,瓶頸在規範,不在技術本身。",
+        "why": "對服務半導體廠的倉儲營運最直接相關:一般化學品的自動化已有商用案例可參考,危險化學品則要追蹤防爆規範的進度。以上是公司說法,客戶與導入規模都沒有具名,需自行查證。"
+      },
+      "sources": [
+        {
+          "name": "聯合新聞網",
+          "url": "https://udn.com/news/story/7240/9660779"
+        }
+      ],
+      "tags": [
+        "半導體",
+        "化學品倉儲",
+        "AMR",
+        "防爆",
+        "台灣",
+        "中光電"
+      ]
+    }
+  ]
+}
