@@ -2,6 +2,20 @@
   "schema_version": 1,
   "editions": [
     {
+      "date": "2026-12-22",
+      "issue": 3,
+      "file": "data/2026-12-22.json",
+      "count": 3,
+      "must_read": 1
+    },
+    {
+      "date": "2026-12-20",
+      "issue": 2,
+      "file": "data/2026-12-20.json",
+      "count": 7,
+      "must_read": 3
+    },
+    {
       "date": "2026-12-19",
       "issue": 1,
       "file": "data/2026-12-19.json",

@@ -132,6 +132,9 @@ def check_item(where, it, edition_date, seen_ids, urls):
                 warn(where, f"來源是列表頁,請確認名稱有提示讀者:{url}")
             else:
                 err(where, f"網址像是列表頁或分類頁,請改成單篇文章網址(或明確加上 \"list_page\": true):{url}")
+        if s.get("link_unverifiable") is True:
+            warn(where, f"來源已標記為無法自動檢查(網站擋機器人等),請人工開一次確認:{url}")
+            continue
         urls.setdefault(url, []).append(where)
 
 

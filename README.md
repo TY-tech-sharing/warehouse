@@ -53,6 +53,8 @@ scripts/check_news.py   資料檢查腳本
 | `must_read` | `true` 會排在最上方的必看區,建議每期不超過 5 則 |
 | `date` / `date_precision` | `day` 填 `YYYY-MM-DD`,`month` 填 `YYYY-MM`,`unknown` 填 `null`。分組與雷達距離由網頁依期數日期自動計算 |
 | `analysis` | 整理者(Claude)的判斷,`by` 固定填 `claude`,與原文摘要分開顯示 |
+| `date_label` | 選填。想自己指定日期顯示文字時才填,例如「約 2025 年(日期未標示)」 |
+| `sources[].link_unverifiable` | 選填。網站會擋機器人(GitHub 上檢查會回 404 或 403),但你用瀏覽器確認過連結有效時填 `true`,檢查就只提醒、不算錯誤 |
 | `sources[].list_page` | 只有找不到單篇文章網址、只能放列表頁時才填 `true`,並在 `name` 註明 |
 | `tags` | 至少一個。收藏頁會統計常收藏的主題,之後也用來找相近的文章 |
 
