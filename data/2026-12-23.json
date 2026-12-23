@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "edition": {
+    "date": "2026-12-23",
+    "issue": 4,
+    "generated_at": "2026-12-23T22:10:00+08:00"
+  },
+  "items": [
+    {
+      "id": "dhl-peak-season-robots",
+      "cat": "auto",
+      "kind": "營運案例",
+      "must_read": true,
+      "date": "2026-12-22",
+      "date_precision": "day",
+      "title": "DHL Supply Chain 旺季把北美機器人車隊臨時擴編 43%,季節工維持在約 7,000 人",
+      "summary": "Supply Chain Dive 12/22 報導:DHL Supply Chain 為旺季把北美的機器人車隊臨時擴編 43%。依 DHL 11 月的新聞稿,全球已部署超過 9,000 台機器人,累計超過 15 億次機器人揀貨。電商業務總裁 Kraig Foreman 表示,部分機器人是購買,旺季多出的部分則是租用。機器人的工作包括在設施內取貨並送到員工面前,減少人員走動的步數;使用的設備包括 Boston Dynamics 的 Stretch(卸貨)與 Locus Robotics 的 AMR。今年季節工約 7,000 多人,與過去幾年相近,疫情期間曾超過 10,000 人。Foreman 也說,管理者現在要同時追蹤機器人的生產力與員工的生產力。報導沒有提供成本、租賃條件或實測的生產力提升。43% 只適用於北美,9,000 台是全球數字,兩者不能混用。",
+      "analysis": {
+        "by": "claude",
+        "understand": "重點是「彈性產能」:基本車隊自購,尖峰靠租用補足,再用機器人而不是增加臨時人力來吸收波動。人力數字穩定在約 7,000,代表機器人已被當成可調度的產能,而不只是固定資產。",
+        "why": "對有明顯旺季或客戶波動的倉庫,租購混合是值得評估的做法,但報導沒有給租賃條件與成本,無法判斷划不划算。「管理者要同時追蹤機器人與人員生產力」也提醒:導入後的績效指標要重新設計。以上是單一業者的說法,沒有第三方驗證的成效數據。"
+      },
+      "sources": [
+        {
+          "name": "Supply Chain Dive",
+          "url": "https://www.supplychaindive.com/news/dhl-supply-chain-ramps-up-robot-use-during-peak-season/886470/"
+        }
+      ],
+      "tags": [
+        "DHL",
+        "旺季",
+        "租用",
+        "Locus",
+        "Stretch",
+        "彈性產能"
+      ]
+    },
+    {
+      "id": "vitamin-shoppe-robust-carter",
+      "cat": "auto",
+      "kind": "自動化設備",
+      "must_read": false,
+      "date": "2026-12-22",
+      "date_precision": "day",
+      "title": "The Vitamin Shoppe 選用 Robust.AI 的 Carter 協作機器人,用於亞利桑那配送中心",
+      "summary": "Robust.AI 12/22 新聞稿:The Vitamin Shoppe 將在亞利桑那的配送中心導入 Carter 協作式移動機器人車隊,同一個倉庫同時支援電商揀貨與門市補貨,需求暴增時不必臨時增加人力或設備。新聞稿沒有公布機器人數量、上線時程、實測成效或合約金額。「揀貨路徑最有效率」「相機確認揀貨正確、減少錯誤」都是廠商說法,未經獨立驗證;客戶方的「提高揀貨員產出」是預期,不是已達成的結果。",
+      "analysis": {
+        "by": "claude",
+        "understand": "協作式 AMR 的典型用法:機器人跟著人走,人仍負責揀取,所以導入不需要大改倉庫。同一批機器人服務電商與門市補貨兩種訂單。",
+        "why": "這類案例說明協作式 AMR 是中小型配送中心的常見選項,但目前只有簽約與廠商說法。要看成效,需要等上線後的揀貨率與錯誤率數據。"
+      },
+      "sources": [
+        {
+          "name": "GlobeNewswire(Robust.AI 新聞稿)",
+          "url": "https://www.globenewswire.com/news-release/2026/12/22/3425982/0/en/robust-ai-announces-the-vitamin-shoppe-has-selected-its-carter-robots-to-scale-the-retailer-s-ecommerce-business.html"
+        }
+      ],
+      "tags": [
+        "協作機器人",
+        "Robust.AI",
+        "AMR",
+        "電商",
+        "門市補貨"
+      ]
+    },
+    {
+      "id": "nichirei-telexistence-forklift",
+      "cat": "auto",
+      "kind": "日本",
+      "must_read": false,
+      "date": "2026-12-15",
+      "date_precision": "day",
+      "title": "日本 Nichirei Logi 與 Telexistence 合作,低溫倉庫導入自動堆高機",
+      "summary": "物流專業媒體 LOGI-TODAY 12/15 報導:Nichirei Logi Group 與 Telexistence 宣布合作(合約於 9 月 29 日簽訂),目標在集團多個低溫物流據點導入自動堆高機,處理進出貨的棧板水平與垂直搬運,先從冷藏溫度帶開始,之後考慮擴大到多個據點與冷凍庫。設計原則是不需要大幅改造既有物流中心。Telexistence 稱此為「liquid automation」:設備不綁定單一據點,可隨物量移動,以訂閱方式提供,搭配遠端監控與遠端或自主復原,並用營運資料持續更新軟體與 AI 模型。兩家公司自 2020 年起合作研究低溫物流,2022 年 3 月曾在東扇島物流中心做過機器人混載堆疊的實證。報導全程是未來式(「目標導入」「開發中」「考慮中」),沒有完成的部署;據點數、台數、時程、費用與成效都沒有公布,也沒有說明堆高機是否已完成開發。",
+      "analysis": {
+        "by": "claude",
+        "understand": "重點不是機器本身,而是商業與部署模式:用訂閱取代一次性設備投資、可搬遷、不改建,讓自動化可以隨業務變化移動。低溫環境對人員負擔大,所以先從進出貨的棧板搬運切入。",
+        "why": "對不想大幅改建的既有倉庫,「不改建、可搬遷、訂閱」是值得追蹤的方向。但目前是計畫階段,沒有任何成效資料;要等第一個據點上線後的數據,才能判斷這個模式是否站得住。"
+      },
+      "sources": [
+        {
+          "name": "LOGI-TODAY(日文)",
+          "url": "https://www.logi-today.com/1032375"
+        }
+      ],
+      "tags": [
+        "日本",
+        "低溫物流",
+        "自動堆高機",
+        "訂閱制",
+        "Telexistence",
+        "不改建"
+      ]
+    }
+  ]
+}
